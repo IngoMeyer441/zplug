@@ -1,17 +1,6 @@
-:us: [:jp:](./doc/guide/ja/README.md)
+# Zplug
 
-> Zsh Plugin Manager
-
-[![Travis][travis-badge]][travis-link]
-[![Latest][latest-badge]][latest-link]
-[![Slack][slack-badge]][slack-link]
-
-<div align="center">
-  <a href="http://zplug.sh">
-    <img width=650px src="https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/logo.png">
-  </a>
-</div>
-<br>
+A next-generation plugin manager for zsh. zplug can manage plugins, commands, and themes from GitHub, Bitbucket, Gist, oh-my-zsh, prezto, local directories, and more — all with parallel installation, lazy loading, and branch/tag locking.
 
 ## Pros.
 
@@ -33,8 +22,8 @@
 
 ***DEMO:***
 
-<!-- [![](https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/install.gif)][repo] -->
-[![](https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/demo.gif)][repo]
+<!-- [![](https://raw.githubusercontent.com/babarot/screenshots/master/zplug/install.gif)][repo] -->
+[![](https://raw.githubusercontent.com/babarot/screenshots/master/zplug/demo.gif)][repo]
 
 ## Installation
 
@@ -50,7 +39,7 @@ curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/instal
 
 Curious about the installation script? Check it out at [zplug/installer](https://github.com/zplug/installer/blob/master/installer.zsh).
 
-### Using [Homebrew](https://github.com/Homebrew/brew) (OS X)
+### Using [Homebrew](https://github.com/Homebrew/brew) (macOS)
 
 ```console
 brew install zplug
@@ -58,7 +47,7 @@ brew install zplug
 
 ### Manually
 
-Cloning from GitHub, and source `init.zsh`:
+Clone from GitHub and source `init.zsh`:
 
 ```console
 $ export ZPLUG_HOME=/path/to/.zplug
@@ -80,7 +69,7 @@ Add a zplug section to your `.zshrc`:
 
 ### Example
 
-[![](https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/example.png)][repo]
+[![](https://raw.githubusercontent.com/babarot/screenshots/master/zplug/example.png)][repo]
 
 ```zsh
 source ~/.zplug/init.zsh
@@ -92,7 +81,7 @@ zplug "zsh-users/zsh-history-substring-search"
 # And accept glob patterns (e.g., brace, wildcard, ...)
 zplug "Jxck/dotfiles", as:command, use:"bin/{histuniq,color}"
 
-# Can manage everything e.g., other person's zshrc
+# Can manage everything, e.g., another person's zshrc
 zplug "tcnksm/docker-alias", use:zshrc
 
 # Disable updates using the "frozen" tag
@@ -123,23 +112,23 @@ zplug "jhawthorn/fzy", \
     hook-build:"make && sudo make install"
 
 # Supports checking out a specific branch/tag/commit
-zplug "b4b4r07/enhancd", at:v1
+zplug "babarot/enhancd", at:v1
 zplug "mollifier/anyframe", at:4c23cb60
 
 # Can manage gist file just like other packages
-zplug "b4b4r07/79ee61f7c140c63d2786", \
+zplug "babarot/79ee61f7c140c63d2786", \
     from:gist, \
     as:command, \
     use:get_last_pane_path.sh
 
-# Support bitbucket
-zplug "b4b4r07/hello_bitbucket", \
+# Supports Bitbucket
+zplug "babarot/hello_bitbucket", \
     from:bitbucket, \
     as:command, \
     use:"*.sh"
 
 # Rename a command with the string captured with `use` tag
-zplug "b4b4r07/httpstat", \
+zplug "babarot/httpstat", \
     as:command, \
     use:'(*).sh', \
     rename-to:'$1'
@@ -150,7 +139,7 @@ zplug "stedolan/jq", \
     from:gh-r, \
     as:command, \
     rename-to:jq
-zplug "b4b4r07/emoji-cli", \
+zplug "babarot/emoji-cli", \
     on:"stedolan/jq"
 # Note: To specify the order in which packages should be loaded, use the defer
 #       tag described in the next section
@@ -218,7 +207,7 @@ fi
 zplug load
 
 # zplug check returns true if the given repository exists
-if zplug check b4b4r07/enhancd; then
+if zplug check babarot/enhancd; then
     # setting if enhancd is available
     export ENHANCD_FILTER=fzf-tmux
 fi
@@ -234,7 +223,7 @@ zplug 'zplug/zplug', hook-build:'zplug --self-manage'
 
 All that's left is to run `zplug update`.
 
-<!-- [![](https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/update.gif)][repo] -->
+<!-- [![](https://raw.githubusercontent.com/babarot/screenshots/master/zplug/update.gif)][repo] -->
 
 ### 3. Tags for `zplug`
 
@@ -279,9 +268,9 @@ The default value for all tags can be changed in this way.
 
 You can register packages to zplug from the command-line. If you use zplug from the command-line, it is possible to add stuff more easily with the help of powerful zsh completions.
 
-<!-- [![](https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/cli.gif)][repo] -->
+<!-- [![](https://raw.githubusercontent.com/babarot/screenshots/master/zplug/cli.gif)][repo] -->
 
-In this case, zplug spit out its settings to `$ZPLUG_LOADFILE` instead of `.zshrc`. If you launch new zsh process, `zplug load` command automatically search this file and run `source` command.
+In this case, zplug spits out its settings to `$ZPLUG_LOADFILE` instead of `.zshrc`. If you launch a new zsh process, the `zplug load` command automatically searches this file and runs the `source` command.
 
 See [`ZPLUG_LOADFILE`](#zplug_loadfile) for other usage of `ZPLUG_LOADFILE`.
 
@@ -349,11 +338,11 @@ Defaults to `''`. You can set sudo password for zplug's `hook-build` tag. Howeve
 
 #### `ZPLUG_LOG_LOAD_SUCCESS`
 
-Defaults to `false`. If true, zplug spit the log about its success operation out to file (you can see it with `zplug --log`).
+Defaults to `false`. If true, zplug logs successful operations to a file (you can view it with `zplug --log`).
 
 #### `ZPLUG_LOG_LOAD_FAILURE`
 
-Defaults to `false`. If true, zplug spit the log about its failure operation out to file (you can see it with `zplug --log`).
+Defaults to `false`. If true, zplug logs failed operations to a file (you can view it with `zplug --log`).
 
 ```zsh
 # your .zshrc
@@ -363,7 +352,7 @@ zplug "some/command", hook-build:"make && sudo make install"
 
 #### `ZPLUG_BIN`
 
-Defaults to `$ZPLUG_HOME/bin`. You can change the save destination of the command's symbolic link, e.g. `~/bin`.
+Defaults to `$ZPLUG_HOME/bin`. You can change where command symbolic links are saved, e.g. `~/bin`.
 
 ### External commands
 
@@ -378,7 +367,7 @@ Check out the sample [`zplug-env`](https://github.com/zplug/zplug/blob/master/bi
 
 zplug is the fastest among the famous zsh plugin managers. Numbers? Here they are:
 
-[![](https://raw.githubusercontent.com/b4b4r07/screenshots/master/zplug/time.png)][repo]
+[![](https://raw.githubusercontent.com/babarot/screenshots/master/zplug/time.png)][repo]
 
 ## Note
 
@@ -394,15 +383,11 @@ page](https://github.com/zplug/zplug/wiki/Migration).
 
 ## License
 
-[MIT][license] (c) [@b4b4r07](https://github.com/b4b4r07)
+[MIT][license] (c) [@babarot](https://github.com/babarot)
 
 [repo]: https://github.com/zplug/zplug
-[license]: http://b4b4r07.mit-license.org
-[travis-link]: https://travis-ci.org/zplug/zplug
-[travis-badge]: https://img.shields.io/travis/zplug/zplug.svg?style=flat-square
+[license]: https://b4b4r07.mit-license.org
 [latest-badge]: https://img.shields.io/badge/latest-v2.4.2-ca7f85.svg?style=flat-square
 [latest-link]: https://github.com/zplug/zplug/releases/latest
 [stable-badge]: https://img.shields.io/badge/stable-v2.3.2-e9a326.svg?style=flat-square
 [stable-link]: https://github.com/zplug/zplug/releases/tag/2.3.2
-[slack-link]: https://zplug.herokuapp.com
-[slack-badge]: https://img.shields.io/badge/slack-join-ca7f85.svg?style=flat-square
